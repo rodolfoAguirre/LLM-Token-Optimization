@@ -1,0 +1,6 @@
+{
+  "purpose": "Integration smoke test before final numerical-thread/retry handling was frozen; excluded from final comparison. Some smoke work overlapped local validation tasks.",
+  "real_successes": 33,
+  "final_experiment_directory": "../gemini-final",
+  "no_simulated_rows": true
+}

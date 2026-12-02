@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-02T02:36:07.395858+00:00",
+  "source": "Real Gemini countTokens; no answer generation, no prompt usageMetadata",
+  "model": "gemini-3.5-flash-lite",
+  "model_metadata": {
+    "name": "models/gemini-3.5-flash-lite",
+    "version": "3.5-flash-lite-07-2026",
+    "displayName": "Gemini 3.5 Flash Lite",
+    "inputTokenLimit": 1048576,
+    "outputTokenLimit": 65536,
+    "supportedGenerationMethods": [
+      "generateContent",
+      "countTokens",
+      "createCachedContent",
+      "batchGenerateContent"
+    ]
+  },
+  "sizes": [
+    {
+      "workload": "small",
+      "fragments": 41,
+      "context_sha256": "bf302ce7c04c2bab2dbeb7f9558db1b42af576ba5c07a26781c6f1bfa698074c",
+      "gemini_countTokens": 2411
+    },
+    {
+      "workload": "medium",
+      "fragments": 167,
+      "context_sha256": "92cec8c84d85df97317f3b569e3f65bd3d891b44599fb29fbeab3b9ebbf39d90",
+      "gemini_countTokens": 11643
+    },
+    {
+      "workload": "large",
+      "fragments": 522,
+      "context_sha256": "cd4dd7ec8f0affc0fd164589df89a4be3fd27a140b31fd0e51ae26e2bef1899f",
+      "gemini_countTokens": 39983
+    }
+  ],
+  "errors": [],
+  "limitation": "These context counts do not replace generated-answer promptTokenCount for savings or quality evaluation."
+}

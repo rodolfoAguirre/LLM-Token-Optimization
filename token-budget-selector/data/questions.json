@@ -1,0 +1,75 @@
+{
+  "rubric_version": "lexical-facts-v1",
+  "language": "English, matching the official source; evaluate paraphrases with explicitly listed alternatives.",
+  "questions": [
+    {
+      "id": "fires-unattended", "type": "direct",
+      "question": "Under the provided 36 CFR rules, may a visitor leave a fire unattended?",
+      "expected_answer": "No. Leaving a fire unattended is prohibited.",
+      "facts": [{"id": "unattended-prohibited", "text": "Leaving a fire unattended is prohibited.", "sections": ["2.13:a4"], "all_of": [["unattended", "without supervision", "unsupervised"], ["prohibit", "must not", "may not", "not (?:allowed|permitted)", "cannot", "illegal", "no[,. ]"]], "contradictions": ["(?:may|can) (?:be )?left unattended", "unattended fires? (?:is|are) (?:allowed|permitted)"]}]
+    },
+    {
+      "id": "pets-leash", "type": "direct",
+      "question": "What is the maximum leash length for an ordinary pet, and what alternative forms of physical confinement are allowed?",
+      "expected_answer": "A leash must not exceed six feet. Crating, caging, or otherwise physically confining the pet are alternatives.",
+      "facts": [
+        {"id": "six-feet", "text": "The leash must not exceed six feet.", "sections": ["2.15:a2"], "all_of": [["six (?:feet|foot|ft)", "6[ -](?:feet|foot|ft)"], ["leash"]], "contradictions": ["(?:eight|8|ten|10|twelve|12)[ -](?:feet|foot|ft)", "no (?:maximum|limit).*leash"]},
+        {"id": "other-confinement", "text": "A crate, cage or other physical confinement can be used instead of a leash.", "sections": ["2.15:a2"], "all_of": [["crat", "cag"], ["physically confin", "physical confin", "restrain", "instead", "alternativ", "or"]], "contradictions": ["only (?:a )?leash", "crates? (?:is|are) (?:forbidden|prohibited)"]}
+      ]
+    },
+    {
+      "id": "camping-permit", "type": "direct",
+      "question": "Who may require camping permits and designate camping sites or areas?",
+      "expected_answer": "The superintendent may require camping permits and designate sites or areas.",
+      "facts": [{"id": "superintendent-authority", "text": "The superintendent may require permits and designate camping sites or areas.", "sections": ["2.10:a"], "all_of": [["superintendent"], ["permit"], ["designat", "set.*(?:sites|areas)"], ["sites", "areas"]], "contradictions": ["only congress", "superintendent (?:cannot|may not) require"]}]
+    },
+    {
+      "id": "pets-guide-exception", "type": "exception",
+      "question": "Are ordinary pets allowed in public buildings, and does the same prohibition apply to guide dogs accompanying visually impaired persons?",
+      "expected_answer": "Ordinary pets are prohibited in public buildings. The subparagraph does not apply to guide dogs accompanying visually impaired persons.",
+      "facts": [
+        {"id": "building-rule", "text": "Ordinary pets are prohibited in public buildings.", "sections": ["2.15:a1"], "all_of": [["public buildings?"], ["prohibit", "not (?:allowed|permitted)", "may not", "cannot", "ban", "restricted"]], "contradictions": ["ordinary pets (?:are|can be) (?:allowed|permitted) in public buildings"]},
+        {"id": "guide-exception", "text": "Guide dogs accompanying visually impaired persons are exempt from that subparagraph.", "sections": ["2.15:a1"], "all_of": [["guide dogs?"], ["visually impaired", "blind"], ["exempt", "except", "does not apply", "not apply", "allowed", "permitted"]], "contradictions": ["guide dogs? (?:are|is) (?:also )?(?:banned|prohibited)", "no exceptions?"]}
+      ]
+    },
+    {
+      "id": "food-exception", "type": "exception",
+      "question": "Does the designated food-storage restriction apply to food currently being transported, consumed, or prepared for consumption?",
+      "expected_answer": "No. That restriction does not apply to food being transported, consumed, or prepared for consumption.",
+      "facts": [{"id": "food-exempt", "text": "Food being transported, consumed or prepared for consumption is exempt from the restriction.", "sections": ["2.10:d"], "all_of": [["transport"], ["consum", "eaten", "eating"], ["prepar"], ["exempt", "except", "does not apply", "not apply", "no[,. ]"]], "contradictions": ["restriction (?:also )?applies to food (?:being |currently )?transported", "no exceptions?"]}]
+    },
+    {
+      "id": "pets-official-exception", "type": "exception",
+      "question": "Does the pets section apply to dogs used by authorized Federal, State, or local law enforcement officers while performing official duties?",
+      "expected_answer": "No. Section 2.15 does not apply to dogs used by authorized Federal, State and local law enforcement officers performing official duties.",
+      "facts": [{"id": "official-dogs-exempt", "text": "Dogs used by authorized law enforcement officers during official duties are exempt from section 2.15.", "sections": ["2.15:f"], "all_of": [["law enforcement", "police"], ["official dut", "performing.*dut", "on duty"], ["exempt", "except", "does not apply", "not apply", "no[,. ]"]], "contradictions": ["section (?:2.15 )?(?:also )?applies to (?:police|law enforcement) dogs", "no exceptions?"]}]
+    },
+    {
+      "id": "fires-closure", "type": "multi_section",
+      "question": "Where may a visitor light a fire, and can the superintendent close even those places during high fire danger?",
+      "expected_answer": "Fires may be lit only in designated areas or receptacles under superintendent conditions. During high fire danger the superintendent may close all or part of the park to lighting or maintaining fires.",
+      "facts": [
+        {"id": "designated-fire", "text": "Fires are permitted only in designated areas or receptacles under superintendent conditions.", "sections": ["2.13:a1"], "all_of": [["designated (?:areas|places|sites)", "designated.*receptacles"], ["conditions", "restrictions"]], "contradictions": ["fires? (?:are|is) allowed anywhere", "no restrictions?"]},
+        {"id": "high-danger-closure", "text": "The superintendent can close all or part of the park to fires during high fire danger.", "sections": ["2.13:c"], "all_of": [["superintendent"], ["high fire danger", "high.*fire risk"], ["clos", "ban", "prohibit"]], "contradictions": ["cannot close", "may not close", "remain open regardless"]}
+      ]
+    },
+    {
+      "id": "fires-end-use", "type": "multi_section",
+      "question": "Can a visitor leave a fire unattended, and what must happen when the visitor finishes using it?",
+      "expected_answer": "Leaving a fire unattended is prohibited. On termination of use the fire must be extinguished in accordance with superintendent conditions.",
+      "facts": [
+        {"id": "no-unattended", "text": "Leaving a fire unattended is prohibited.", "sections": ["2.13:a4"], "all_of": [["unattended", "unsupervised"], ["prohibit", "must not", "may not", "not (?:allowed|permitted)", "cannot", "no[,. ]"]], "contradictions": ["may leave.*unattended"]},
+        {"id": "extinguish", "text": "The fire must be extinguished when use ends, following superintendent conditions.", "sections": ["2.13:b"], "all_of": [["extinguish", "put out"], ["conditions", "superintendent"], ["end", "terminat", "finish", "after use", "done"]], "contradictions": ["(?:need not|not necessary to) extinguish", "leave.*burning"]}
+      ]
+    },
+    {
+      "id": "camping-distance-food", "type": "multi_section",
+      "question": "Unless otherwise designated, how far from a flowing stream must a campsite be, and what minimum vertical and horizontal clearances apply if food must be suspended under a designated food-storage restriction?",
+      "expected_answer": "Camping within 100 feet of a flowing stream is prohibited except as designated. Suspended food must be at least 10 feet above ground and 4 feet horizontally from a post, tree trunk, or other object.",
+      "facts": [
+        {"id": "stream-distance", "text": "Camping within 100 feet of a flowing stream is prohibited except as designated.", "sections": ["2.10:b3"], "all_of": [["100 (?:feet|ft)", "one hundred (?:feet|ft)"], ["stream", "river", "water"], ["designat", "except"]], "contradictions": ["(?:25|50|200) feet (?:of|from) (?:a |the )?(?:flowing )?stream"]},
+        {"id": "food-clearance", "text": "Suspended food must be at least 10 feet above ground and 4 feet horizontally from a post, tree trunk or other object.", "sections": ["2.10:d"], "all_of": [["10 (?:feet|ft)", "ten (?:feet|ft)"], ["4 (?:feet|ft)", "four (?:feet|ft)"], ["horizont"], ["ground", "above"]], "contradictions": ["(?:6|six) feet above", "(?:2|two) feet horizontally"]}
+      ]
+    }
+  ]
+}

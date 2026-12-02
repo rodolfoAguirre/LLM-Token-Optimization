@@ -1,0 +1,4 @@
+workload,sections,fragments,original_paragraph_characters,original_paragraph_utf8_bytes,original_whitespace_words,rendered_context_characters,rendered_context_utf8_bytes,selector_estimated_full_cost
+small,3,41,5345,5346,864,7793,7794,2610
+medium,12,167,23717,23736,3768,42419,42438,14199
+large,35,522,75232,75292,11972,154303,154374,51624

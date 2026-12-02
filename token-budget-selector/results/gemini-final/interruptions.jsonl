@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-02T02:23:34.358582+00:00", "type": "local_cache_write_interruption", "successful_answers_preserved": 327, "error": "Windows OSError errno 22 while writing token_counts.json", "recovery": "Cache parsed successfully (209 counts), rewrite succeeded, original benchmark command resumed with unchanged code/configuration and no duplicate success IDs."}

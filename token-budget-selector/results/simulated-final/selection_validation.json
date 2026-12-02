@@ -1,0 +1,3251 @@
+{
+  "scope": "Real local algorithm executions on official documents, extracted before mock LLM generation. No Gemini quality/token claims.",
+  "pipeline_fingerprint": "a2b2e9d757d8f30a8a5382cee3bd64300c17d4bff4c07fa3dffc3dcb65413228",
+  "conditions": 324,
+  "local_decisions": 972,
+  "ordered_selection_determinism": 1.0,
+  "estimated_budget_violations": 0,
+  "coverage_knapsack_dependency_violations": 0,
+  "checks": [
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "large",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "medium",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "MMR",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "coverage",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "knapsack",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": true
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 150,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 300,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "camping-distance-food",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "camping-permit",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-closure",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-end-use",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "fires-unattended",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "food-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-guide-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-leash",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    },
+    {
+      "workload": "small",
+      "method": "top-k",
+      "budget": 600,
+      "question": "pets-official-exception",
+      "repetitions": 3,
+      "ids_and_order_identical": true,
+      "estimated_budget_ok": true,
+      "declared_dependencies_ok": null
+    }
+  ]
+}

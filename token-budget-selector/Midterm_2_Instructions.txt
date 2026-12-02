@@ -1,0 +1,68 @@
+Midterm 2: Instructions + Q&A
+Overview
+Midterm 2 continues the project developed in Midterm 1. In M1 and M2, teams designed a core optimization algorithm and established a controlled evaluation. In this midterm, teams complete M3 — Quality Preservation and Resource Allocation and M4 — Benchmark and Final System. The final system must address the real-world problem identified in Midterm 1 and demonstrate measurable resource savings while meeting predefined response-quality and consistency requirements.
+
+Your project must meaningfully integrate at least two algorithmic topics from the course. Possible directions include graph pruning and retrieval, dependency graphs and scheduling for Model Context Protocol (MCP) tools, geometric indexing and nearest-neighbor search, combinatorial optimization and resource allocation, and parallel or GPU-accelerated computing. The implementation must make an identifiable algorithmic contribution beyond integrating existing frameworks or LLM APIs.
+
+Evaluation Structure
+Component	Weight	Deliverable
+Written Exam	50%	Five open-ended questions on your project and the algorithms that support it
+Project Repository	35%	Working implementation, correctness tests, reproducible benchmarks, and final performance analysis
+Academic Poster	15%	A0 research poster and in-class presentation and defense
+Total	100%	
+Written Exam — 50%
+The exam consists of five open-ended questions. You will have 60 minutes to answer all five. Ground your answers in your team’s implementation, course concepts, and experimental evidence.
+
+Question	Focus
+Q1. Problem and hypothesis	Define the real-world problem and explain why it matters. State your research question or hypothesis and identify the inputs, outputs, and constraints.
+Q2. Objectives and success criteria	Explain which resources your system aims to save, what response-quality and consistency thresholds it must meet, and how you measure improvement against the baseline.
+Q3. Algorithm and correctness	Describe the implemented algorithm and data structures. Justify their suitability, identify your contribution, and explain which properties the algorithm guarantees and under what assumptions.
+Q4. Complexity and scalability	Analyze time and space complexity and explain how the system scales as workload size or resource pressure increases. For parallel implementations, discuss parallel efficiency and communication overhead where applicable.
+Q5. Results and next steps	Interpret the benchmark results. Explain where the system saved resources, whether it met the quality and consistency thresholds, and what algorithmic improvement you would evaluate next.
+Project Repository — 35%
+Submit a Git repository containing the final system and everything needed to reproduce its evaluation. The README must connect the original research question and the work from M1–M2 to the implemented M3–M4 milestones.
+
+M3 — Quality Preservation and Resource Allocation
+Implement the mechanisms that reduce resource consumption while preserving response quality. Specify the optimization objective, resource constraints, and measurable quality and consistency thresholds before running the final benchmarks. Document how the system allocates resources, how it handles constrained workloads, and whether it meets each threshold under the tested conditions.
+
+M4 — Benchmark and Final System
+Benchmark the final implementation against at least two alternative methods, including an unoptimized baseline and a relevant classical algorithm studied in class. Use realistic, non-trivial workloads of increasing size. Run the methods on the same queries with verifiable reference answers and document the hardware, software, model version, and sampling settings. Use repeated runs to quantify variability.
+
+Make algorithmic execution deterministic wherever feasible. With fixed inputs and configuration, check whether the algorithm makes the same decisions across runs, such as selecting the same context, ranking the same results, or scheduling the same tools. Measure LLM response variability separately.
+
+Evaluation Dimension	Required Evidence
+Resource efficiency	Input and output token counts, end-to-end response time, memory use, and cost where applicable. Report speedup and throughput when relevant to the workload.
+Response quality	Accuracy or correctness against reference answers, plus completeness against predefined criteria. Report whether each quality threshold was met.
+Response consistency	Agreement across repeated executions of the same queries under controlled conditions.
+Algorithmic determinism	Reproducibility of algorithmic decisions with fixed inputs and configuration. Document any remaining sources of variation.
+Scalability	Changes in resource use, response time, and quality as workload size increases.
+Required Repository Contents
+Element	Required Content
+README	Problem and motivation, research question or hypothesis, architecture, algorithmic justification, and instructions for setup and reproduction
+Source code	Runnable system, core optimization algorithm, and implemented resource-allocation and quality-preservation mechanisms
+Correctness tests	Tests for expected behavior, relevant edge cases, and reproducibility of algorithmic decisions
+Benchmark scripts	Executable evaluation pipeline, comparison methods, configurations, and commands for repeated runs
+Dataset and inputs	Workload sources or generation scripts, fixed evaluation queries, verifiable reference answers, and scoring criteria
+Results documentation	Plots and tables, experimental configuration, comparison across methods, threshold outcomes, and discussion of limitations
+Projects must include a functional implementation and an original algorithmic contribution supported by formal reasoning and experimental results. Theoretical-only submissions, unmodified copies, and projects whose implementation consists solely of standard library or API calls are ineligible.
+
+Academic Poster — 15%
+Submit an A0 PDF (84.1 × 118.9 cm) using the research-conference poster template provided in the same Canvas section. Your team will present and defend the poster in a public session during class. Use the final benchmark results to show the trade-off between resource savings and response quality.
+
+Required Section	Content
+Title, authors, and affiliation	Project title, team members, and institutional affiliation
+Problem and motivation	Real-world use case, why it matters, and the research question or hypothesis
+Core algorithms and data structures	The team’s contribution and the rationale for its design
+Methodology	System architecture, workloads, comparison methods, metrics, and experimental controls
+Results	Benchmark plots or tables showing resource savings, quality and consistency outcomes, and scalability
+Limitations and future work	Conditions that limit the results and specific improvements to evaluate
+References	Academic citations for methods, datasets, and prior work
+Submission Deadline
+Submit the Git repository link and the A0 poster PDF through Canvas. The written exam is completed separately during its scheduled 60-minute session.
+
+Deadline for the repository and poster: Friday, December 4, 2026, at 23:59 (Monterrey time).
+
+Extensions are available only for officially documented circumstances.
+
+Q&A
+Use the Canvas discussion forum for questions about the exam, repository, benchmarks, or poster.

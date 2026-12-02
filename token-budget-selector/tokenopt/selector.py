@@ -35,6 +35,18 @@ class Instance:
     edges: list[tuple[int, int]] # symmetric "must be included together"
     budget: int                  # B
 
+    def __post_init__(self):
+        if self.budget < 0 or int(self.budget) != self.budget:
+            raise ValueError("budget must be a non-negative integer")
+        if self.costs.shape != self.rel.shape or self.sim.shape != (self.n, self.n):
+            raise ValueError("incompatible cost, relevance and similarity shapes")
+        if not np.isfinite(self.costs).all() or (self.costs <= 0).any() or (self.costs != self.costs.astype(int)).any():
+            raise ValueError("costs must be finite positive integers")
+        if not np.isfinite(self.rel).all() or not np.isfinite(self.sim).all() or (self.rel < 0).any() or (self.sim < 0).any():
+            raise ValueError("relevance and similarities must be finite and non-negative")
+        if any(a < 0 or b < 0 or a >= self.n or b >= self.n for a, b in self.edges):
+            raise ValueError("dependency endpoint out of range")
+
     @property
     def n(self) -> int:
         return len(self.costs)
@@ -149,7 +161,7 @@ def candidate_pool(inst: Instance, blocks: list[list[int]], m: int | None) -> li
 # --------------------------------------------------------------------------
 def _prepare(inst: Instance, m: int | None):
     blocks = candidate_pool(inst, bundle(inst.n, inst.edges), m)
-    ground = np.array(sorted(i for b in blocks for i in b))
+    ground = np.array(sorted(i for b in blocks for i in b), dtype=int)
     pos = {g: k for k, g in enumerate(ground)}           # fragment -> row
     local = [[pos[i] for i in b] for b in blocks]
     bcost = [int(inst.costs[b].sum()) for b in blocks]
@@ -233,6 +245,40 @@ def naive_greedy_select(inst: Instance, m: int | None = 200) -> Selection:
 # --------------------------------------------------------------------------
 # Baselines
 # --------------------------------------------------------------------------
+def knapsack_select(inst: Instance) -> Selection:
+    """Exact 0/1 DP on dependency blocks, with fixed value sum(rel[block]).
+
+    DP[b, c] is the greatest additive relevance using the first b blocks and
+    capacity c. On equal values retain the previous solution (exclude the
+    later block). Blocks are sorted by smallest fragment ID. O(k B) time
+    and O(k B) memory, including boolean backtracking decisions.
+    The returned `value` is coverage, for comparability; additive optimum is
+    recorded separately in metadata. This does not optimize coverage.
+    """
+    blocks = bundle(inst.n, inst.edges)
+    table = np.zeros((len(blocks) + 1, inst.budget + 1))
+    take = np.zeros_like(table, dtype=bool)
+    costs = [int(inst.costs[b].sum()) for b in blocks]
+    for k, block in enumerate(blocks, 1):
+        table[k] = table[k - 1]
+        cost, value = costs[k - 1], float(inst.rel[block].sum())
+        if cost > inst.budget:
+            continue
+        proposed = table[k - 1, :inst.budget + 1 - cost] + value
+        better = proposed > table[k - 1, cost:]
+        table[k, cost:] = np.where(better, proposed, table[k - 1, cost:])
+        take[k, cost:] = better
+    capacity, picked = inst.budget, []
+    for k in range(len(blocks), 0, -1):
+        if take[k, capacity]:
+            picked.extend(blocks[k - 1])
+            capacity -= costs[k - 1]
+    picked.sort()
+    return Selection(picked, objective(inst, picked), inst.budget - capacity,
+                     meta={"additive_value": float(table[-1, inst.budget]),
+                           "tie_rule": "exclude later block on equal value"})
+
+
 def full_context(inst: Instance) -> Selection:
     """Unoptimised baseline: send everything (ignores B)."""
     S = list(range(inst.n))

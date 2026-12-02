@@ -15,12 +15,15 @@ from .selector import Instance, bundle
 
 
 class Index:
-    def __init__(self, texts: list[str], edges, dim: int = 4096):
+    def __init__(self, texts: list[str], edges, dim: int = 4096, costs=None):
         self.texts = texts
         self.edges = list(edges)
         self.vec = HashedTfidf(dim).fit(texts)
         self.X = self.vec.transform(texts)                       # (n, d)
-        self.costs = np.array([max(1, len(tokenize(t))) for t in texts], dtype=int)
+        self.costs = np.array([max(1, len(tokenize(t))) for t in texts]
+                              if costs is None else costs, dtype=int)
+        if len(self.costs) != len(texts) or (self.costs <= 0).any():
+            raise ValueError("one positive cost is required per fragment")
         self.blocks = bundle(len(texts), self.edges)
 
     def instance(self, query: str, budget: int, m: int | None = 200):

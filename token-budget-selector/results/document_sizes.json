@@ -1,0 +1,39 @@
+{
+  "source_sha256": "89fb332279d0fdc37521310dcfc35d93b1da0549e267b60c9fe391a63c2f9db0",
+  "note": "Original normalized paragraphs exclude repeated inherited headers. Rendered context includes IDs, headings, separators and inherited conditions. Gemini counts are recorded separately in each run's workload_sizes.jsonl.",
+  "sizes": [
+    {
+      "workload": "small",
+      "sections": 3,
+      "fragments": 41,
+      "original_paragraph_characters": 5345,
+      "original_paragraph_utf8_bytes": 5346,
+      "original_whitespace_words": 864,
+      "rendered_context_characters": 7793,
+      "rendered_context_utf8_bytes": 7794,
+      "selector_estimated_full_cost": 2610
+    },
+    {
+      "workload": "medium",
+      "sections": 12,
+      "fragments": 167,
+      "original_paragraph_characters": 23717,
+      "original_paragraph_utf8_bytes": 23736,
+      "original_whitespace_words": 3768,
+      "rendered_context_characters": 42419,
+      "rendered_context_utf8_bytes": 42438,
+      "selector_estimated_full_cost": 14199
+    },
+    {
+      "workload": "large",
+      "sections": 35,
+      "fragments": 522,
+      "original_paragraph_characters": 75232,
+      "original_paragraph_utf8_bytes": 75292,
+      "original_whitespace_words": 11972,
+      "rendered_context_characters": 154303,
+      "rendered_context_utf8_bytes": 154374,
+      "selector_estimated_full_cost": 51624
+    }
+  ]
+}

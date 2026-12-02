@@ -1,42 +1,104 @@
-# Token-budget context selector — TC2038 Midterm 1, Equipo 5
+# Selector de contexto y Gemini · TC2038
 
-Selects which document fragments to send to an LLM so that the context fits a
-token budget `B`, avoids sending paraphrases of the same content, and never
-splits fragments that must travel together (e.g. an instruction and its
-exception).
+El sistema responde preguntas sobre documentos largos con `gemini-3.5-flash-lite`. Su aporte combina grafos de dependencias y optimización combinatoria: union-find agrupa reglas y excepciones declaradas; CELF asigna el presupuesto según cobertura marginal por token y compara con el mejor bloque individual.
 
-**Status: midterm progress (prototype).** The algorithm, baselines, tests and a
-synthetic benchmark with known ground truth are implemented. End-to-end
-evaluation with a real LLM and real documents is the next stage.
+M1–M2 dejaron TF-IDF determinista, CELF, top-k, MMR, solución exhaustiva y benchmark sintético. M3 añade verificación real del contexto, umbrales y medición de calidad. M4 añade Knapsack 0/1, Gemini, documentos oficiales, repetición, recuperación e informes. Consulte [protocolo, garantías, complejidad y diferencias con el one-pager](doc/M3_M4.md) y [fuentes, preguntas, rúbrica y revisión](data/README.md).
 
-## Layout
+**Estado de esta entrega:** implementación verificada con 29 pruebas y 1,053 condiciones simuladas. Gemini completó 462/1,053 respuestas reales (351 small, 111 medium) antes de agotar la cuota diaria gratuita. Faltan 591; large aún no tiene respuestas reales. Los tres contextos completos sí fueron medidos con `countTokens`: 2,411 / 11,643 / 39,983 tokens. En small con B=600, cobertura ahorra 73.75% y cumple exactitud, consistencia y determinismo; la pérdida de completitud de 5.56 puntos incumple el umbral de 5. Los demás tamaños siguen pendientes. La evaluación experimental de M4 permanece incompleta por la cuota; no se presenta como cerrada.
 
-| Path | Contents |
-|---|---|
-| `tokenopt/selector.py` | Union-find bundling, facility-location objective, lazy greedy (CELF) + best-singleton rule, naive greedy, baselines (top-k, MMR, full context), exact brute force |
-| `tokenopt/embed.py` | Deterministic hashed TF-IDF embedding (stand-in for a neural model) |
-| `tokenopt/pipeline.py` | Document index and per-query candidate pool |
-| `tokenopt/synthetic.py` | Benchmark generator: rules, exceptions, near-duplicates, noise |
-| `tests/test_selector.py` | Monotonicity/submodularity, feasibility, lazy = naive, bound vs brute force |
-| `experiments/run.py` | All experiments in the write-up → `results/results.json`, `results/fig.pdf` |
-| `doc/onepager.tex` | Midterm write-up |
+## Instalación y uso
 
-## Run
+Python 3.10 o posterior. Desde la raíz del repositorio en Windows:
 
-```bash
-pip install numpy matplotlib        # Python >= 3.10
-python tests/test_selector.py       # or: python -m pytest -q
-python experiments/run.py           # ~1 min; seeds are fixed
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r token-budget-selector/requirements.txt
 ```
 
-## Minimal use
+En Linux/macOS: `python3 -m venv .venv`, `source .venv/bin/activate`, `pip install -r token-budget-selector/requirements.txt`. `requirements-lock.txt` registra el entorno observado en Windows/Python 3.13. Cada sesión registra sus versiones y hardware.
+
+Definir `GEMINI_API_KEY` en el entorno o copiar `.env.example` a `token-budget-selector/.env` y completar el valor localmente. El entorno tiene precedencia. Las claves se envían por cabecera, nunca en URLs; `.env` está excluido de Git y los errores se filtran.
+
+Con el entorno activado, desde `token-budget-selector`:
+
+```powershell
+python experiments/answer.py "Where may I light a fire during high fire danger?" --workload small --method coverage --budget 600
+```
+
+Muestra respuesta, IDs, tokens, modelo y tiempo. Usa el mismo flujo que el benchmark. El selector permanece independiente de Gemini:
 
 ```python
 from tokenopt.pipeline import Index
-from tokenopt.selector import celf_select
+from tokenopt.selector import celf_select, knapsack_select
 
-idx = Index(fragments, edges)              # edges: pairs that must go together
+idx = Index(texts, edges)
 inst, pool = idx.instance(query, budget=300, m=200)
-sel = celf_select(inst, m=None)
-context = [fragments[pool[i]] for i in sel.fragments]
+selection = celf_select(inst, m=None)
+context = [texts[pool[i]] for i in selection.fragments]
 ```
+
+Por compatibilidad, `Index` conserva costos por palabras por defecto; el benchmark final le pasa costos del texto renderizado y verifica el contexto con `countTokens`. La garantía del selector se refiere a su costo local y las aristas declaradas, no a la calidad de respuestas.
+
+## Reproducción M3–M4
+
+[config/benchmark.json](config/benchmark.json) fija B=600 principal, B=150/300 restrictivos, tres repeticiones y estos umbrales del equipo, definidos antes del experimento: ahorro de entrada ≥50%, caída de exactitud ≤5 puntos porcentuales, caída de completitud ≤5 puntos porcentuales, consistencia de hechos ≥95% y determinismo de selección 100%. Se conservan los incumplimientos.
+
+Desde `token-budget-selector`, con el entorno activado:
+
+```powershell
+python experiments/prepare_data.py
+python -m pytest -q
+python experiments/benchmark.py --provider mock --output results/my-simulation
+python experiments/report.py results/my-simulation
+python experiments/validate_selection.py results/my-simulation
+python experiments/benchmark.py --provider gemini --output results/my-real-run --preflight
+python experiments/benchmark.py --provider gemini --output results/my-real-run
+python experiments/report.py results/my-real-run
+```
+
+Comando exacto para **reanudar** la corrida real de esta entrega desde la raíz en Windows:
+
+```powershell
+.\.venv\Scripts\python.exe token-budget-selector/experiments/benchmark.py --provider gemini --output token-budget-selector/results/gemini-final
+.\.venv\Scripts\python.exe token-budget-selector/experiments/report.py token-budget-selector/results/gemini-final
+```
+
+Repetir la orden omite éxitos y retoma fallas. `--max-runs 10` limita una invocación. `--questions fires-unattended --workloads small` permite un piloto en otra carpeta. Configuración, datos, código y prompt tienen hashes; cambiarlos exige otra carpeta. Hay recuperación de escrituras truncadas y bloqueo contra escritores concurrentes.
+
+Se comparan full, Knapsack, cobertura, top-k y MMR con nueve preguntas, tres cargas reales anidadas (41/167/522 fragmentos) y tres repeticiones. Full se genera una vez por pregunta/repetición/tamaño y se comparte entre los tres B: **1,053 respuestas** planificadas. Se ejecuta secuencialmente y con un hilo numérico; la preparación del índice se mide aparte.
+
+La API recibe el mismo prompt y generación en todos los métodos. Se le pide usar sólo contexto, citar IDs y abstenerse si falta información. `getModel` verifica métodos y límites; `modelVersion` registra la versión observada. Se omiten temperature/topP/topK/candidateCount conforme a la documentación actual; no se presupone determinismo de Gemini. El costo local es una estimación por bytes; `countTokens` verifica el contexto exacto y cualquier reparación elimina bloques completos. El ahorro se calcula con `usageMetadata.promptTokenCount`, incluyendo instrucciones y pregunta.
+
+Las cuotas HTTP 429 se registran con identificadores filtrados y se respeta RetryInfo. Una cuota diaria reconocida o fallas persistentes detienen la corrida; no se cambia de modelo ni se activa facturación automáticamente. Un resultado incompleto se mantiene **PENDING** hasta contar con todas sus repeticiones y baselines. Una simulación siempre es **SIMULATED_ONLY**.
+
+## Resultados y póster
+
+- [Resultados reales y cumplimiento por tamaño/presupuesto](results/gemini-final/REPORT.md).
+- [Discusión de resultados, incumplimientos y limitaciones](results/gemini-final/DISCUSSION.md).
+- [Pruebas, determinismo local y repetición del benchmark original](results/VALIDATION.md).
+- [Validación simulada completa, sin evidencia experimental de Gemini](results/simulated-final/REPORT.md).
+- [Prueba inicial de integración: 33 respuestas reales, excluidas de la comparación final](results/gemini-pilot/README.md). Se preservan para auditar también las solicitudes previas que consumieron cuota.
+- `manifest.json`: protocolo/hashes; `sessions.jsonl`: hardware/software/modelo; `workload_sizes.jsonl`: tamaños reales; `raw.jsonl`: respuestas y métricas; `errors.jsonl`: fallas cuando las haya.
+- [Tamaños originales y renderizados](results/document_sizes.csv) y [tokens reales de los tres contextos](results/document_tokens_gemini.json). Se reproducen con `python experiments/source_sizes.py` y `python experiments/measure_tokens.py`; el segundo sólo cuenta tokens, sin generar respuestas.
+- `aggregate.json`: medias, DE muestral, medianas, p95 y umbrales; `poster_table.csv`: tabla completa; `poster_primary.csv`: condición principal B=600 y full para el póster; `question_types.csv`: calidad por tipo de pregunta.
+- `quality_by_budget` y `resources_by_size`: SVG/PDF vectorial y PNG listos para insertar en el póster A0. La plantilla de conferencia y los datos finales de autoría se requieren para maquetar el póster, que no se presenta como ya terminado.
+
+Se separan exactitud, completitud, consistencia de hechos y determinismo de IDs/orden. Se miden entrada, salida y pensamiento, latencia del selector/recuperación/verificación/LLM/total, RSS local, costo estimado, speedup y throughput. Las barras son DE entre preguntas y repeticiones, no intervalos de confianza independientes. La memoria del servidor es desconocida; la RSS se muestrea cada 10 ms. La construcción inicial, fallas definitivas y cache de conteos se documentan aparte; no se atribuyen al selector los efectos de la red o la reanudación.
+
+La revisión registrada en `data/manual_reviews.jsonl` identifica explícitamente persona o agente y conserva el resultado automático crudo. La rúbrica léxica acepta variantes prefijadas y detecta contradicciones enumeradas; puede perder paráfrasis nuevas, negaciones complejas o afirmaciones sin respaldo. Una auditoría de agente no es revisión humana independiente. El conjunto tiene nueve preguntas en inglés de un reglamento y no demuestra generalización a otros dominios.
+
+## Pruebas y benchmark de M1–M2
+
+Desde `token-budget-selector`:
+
+```powershell
+python -m pytest -q
+python tests/test_selector.py
+python experiments/run.py
+```
+
+El benchmark sintético conserva su interfaz y escribe `results/results.json` y `results/fig.pdf`; sus cifras miden selección, no respuestas del LLM. Fijar `OPENBLAS_NUM_THREADS=1` y `OMP_NUM_THREADS=1` antes de ejecutarlo permite comparar tiempos con un hilo. La verificación de esta entrega se guardó aparte para no sobrescribir la evidencia histórica.
+
+Las pruebas cubren submodularidad, presupuesto/cierre, CELF frente a greedy, cota empírica, mejor singleton, Knapsack con óptimos conocidos y fuerza bruta aditiva, empates, casos vacíos, bloques que no caben, determinismo, integridad de datos, paráfrasis/contradicciones, reanudación, bloqueo de escritores, secretos, cuotas y estados de cumplimiento.
+
+Las limitaciones principales son dependencias manuales simétricas, sobreagrupamiento bajo presión, relevancia léxica, costos estimados que pueden subutilizar B y falta de invariancia ante permutaciones. Top-k/MMR conservan posibles violaciones de dependencias de M1 y las reportan. La cota de cobertura no garantiza calidad de Gemini ni se conserva necesariamente tras reparar el presupuesto real. Mejoras futuras: costos reales por bloque, relaciones dirigidas, deduplicación con herencia de aristas y embeddings semánticos; cada variante necesita su protocolo previo y comparación separada.

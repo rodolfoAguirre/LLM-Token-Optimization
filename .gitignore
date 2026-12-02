@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.running.lock
+.idea/
+token-budget-selector/results/synthetic-rerun/
+token-budget-selector/results/preflight/
+token-budget-selector/results/mock/
+token-budget-selector/results/simulated-v1/
+token-budget-selector/results/simulated-v2/
+token-budget-selector/results/gemini-v1/
