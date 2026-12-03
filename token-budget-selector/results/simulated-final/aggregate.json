@@ -2,7 +2,7 @@
   "simulated": true,
   "completed": 1053,
   "expected": 1053,
-  "report_source_sha256": "cf3490d67e81adcbe7036c37a7218d0e769705e35b4c4f08b34b70e82317668f",
+  "report_source_sha256": "aadf3adc99b6ca6a7aa69a96d23811216d482c6a22183449baa0025a7483a203",
   "complete_run": true,
   "model_versions": [
     "SIMULATED-mock-v1"
@@ -20,7 +20,7 @@
   "api_error_events": 0,
   "manual_review": {
     "file": "data\\manual_reviews.jsonl",
-    "sha256": "2a678659e924743ef7be4bc7265e2b603bf5680a201ccf99617a21eeea4bce91",
+    "sha256": "f9b76a2cdaeb665acdd3363673efa1c9459e69458aea25af86974e689621d121",
     "reviews_applied": 0,
     "procedure": "Source-checked human/agent audit; raw automatic scores retained. Unreviewed answers use lexical rubric."
   },
@@ -6150,6 +6150,9 @@
     }
   ],
   "local_interruptions": [],
+  "session_notes": [],
+  "api_diagnostics": [],
+  "blocking_api_error": null,
   "blocked_by_daily_quota": null,
   "quality_interpretation": "Lexical rubric plus logged audit; unreviewed unsupported claims may escape detection. No population-wide quality guarantee.",
   "failure_cost": "Unknown when provider did not return usage; failures excluded from completed-answer latency and estimated cost."

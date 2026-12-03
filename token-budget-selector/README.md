@@ -4,7 +4,9 @@ El sistema responde preguntas sobre documentos largos con `gemini-3.5-flash-lite
 
 M1–M2 dejaron TF-IDF determinista, CELF, top-k, MMR, solución exhaustiva y benchmark sintético. M3 añade verificación real del contexto, umbrales y medición de calidad. M4 añade Knapsack 0/1, Gemini, documentos oficiales, repetición, recuperación e informes. Consulte [protocolo, garantías, complejidad y diferencias con el one-pager](doc/M3_M4.md) y [fuentes, preguntas, rúbrica y revisión](data/README.md).
 
-**Estado de esta entrega:** implementación verificada con 29 pruebas y 1,053 condiciones simuladas. Gemini completó 462/1,053 respuestas reales (351 small, 111 medium) antes de agotar la cuota diaria gratuita. Faltan 591; large aún no tiene respuestas reales. Los tres contextos completos sí fueron medidos con `countTokens`: 2,411 / 11,643 / 39,983 tokens. En small con B=600, cobertura ahorra 73.75% y cumple exactitud, consistencia y determinismo; la pérdida de completitud de 5.56 puntos incumple el umbral de 5. Los demás tamaños siguen pendientes. La evaluación experimental de M4 permanece incompleta por la cuota; no se presenta como cerrada.
+**Estado al 2 de diciembre de 2026:** implementación verificada con 29 pruebas y 1,053 condiciones simuladas. La evaluación de Gemini está **completa: 1,053/1,053 respuestas reales**, 351 por tamaño. La reanudación conservó las 462 respuestas anteriores y agregó 591; el último intento completó las 88 pendientes desde el punto 965. Se verificaron las 1,053 condiciones previstas, sin duplicados, con 39 grupos completos de 27 respuestas emparejadas. Los tres contextos completos tienen 2,411 / 11,643 / 39,983 tokens medidos por `countTokens`. Las interrupciones históricas por cuota HTTP 429 y permisos HTTP 403 permanecen registradas; el último intento pudo generar con la misma credencial local y Google no expuso la causa de la recuperación.
+
+En small con B=600, cobertura ahorra 73.75% y cumple exactitud, consistencia y determinismo, pero su caída de completitud de 5.56 puntos supera el umbral de 5. En medium ahorra 94.59%, con caídas de 51.85 puntos en exactitud y 11.11 en completitud. En large ahorra 98.41%, con caídas de 66.67 y 61.11 puntos, respectivamente. Los dos tamaños mayores fallan ambos objetivos de calidad; consistencia y determinismo cumplen en los tres. La evaluación experimental está completa y conserva estos incumplimientos; el ahorro de tokens no garantiza conservar la respuesta.
 
 ## Instalación y uso
 
@@ -63,7 +65,7 @@ Comando exacto para **reanudar** la corrida real de esta entrega desde la raíz 
 .\.venv\Scripts\python.exe token-budget-selector/experiments/report.py token-budget-selector/results/gemini-final
 ```
 
-Repetir la orden omite éxitos y retoma fallas. `--max-runs 10` limita una invocación. `--questions fires-unattended --workloads small` permite un piloto en otra carpeta. Configuración, datos, código y prompt tienen hashes; cambiarlos exige otra carpeta. Hay recuperación de escrituras truncadas y bloqueo contra escritores concurrentes.
+Repetir la orden omite éxitos y retoma fallas. `--max-runs 10` limita una invocación. En la reanudación del 2 de diciembre se usaron bloques de `--max-runs 50` para volver a intentar pronto condiciones que agotaron reintentos temporales; ese límite controla la invocación y no cambia la identidad ni el protocolo del experimento. `--questions fires-unattended --workloads small` permite un piloto en otra carpeta. Configuración, datos, código y prompt tienen hashes; cambiarlos exige otra carpeta. Hay recuperación de escrituras truncadas y bloqueo contra escritores concurrentes.
 
 Se comparan full, Knapsack, cobertura, top-k y MMR con nueve preguntas, tres cargas reales anidadas (41/167/522 fragmentos) y tres repeticiones. Full se genera una vez por pregunta/repetición/tamaño y se comparte entre los tres B: **1,053 respuestas** planificadas. Se ejecuta secuencialmente y con un hilo numérico; la preparación del índice se mide aparte.
 
@@ -73,9 +75,11 @@ Las cuotas HTTP 429 se registran con identificadores filtrados y se respeta Retr
 
 ## Resultados y póster
 
+- [Guía en español para entender y explicar el proyecto, con gráficas](../output/pdf/Explicacion_proyecto_LLM_Token_Optimization.pdf).
 - [Resultados reales y cumplimiento por tamaño/presupuesto](results/gemini-final/REPORT.md).
 - [Discusión de resultados, incumplimientos y limitaciones](results/gemini-final/DISCUSSION.md).
 - [Pruebas, determinismo local y repetición del benchmark original](results/VALIDATION.md).
+- [Integridad de las 1,053 respuestas, condiciones previstas y protocolo congelado](results/gemini-final/integrity_check.json).
 - [Validación simulada completa, sin evidencia experimental de Gemini](results/simulated-final/REPORT.md).
 - [Prueba inicial de integración: 33 respuestas reales, excluidas de la comparación final](results/gemini-pilot/README.md). Se preservan para auditar también las solicitudes previas que consumieron cuota.
 - `manifest.json`: protocolo/hashes; `sessions.jsonl`: hardware/software/modelo; `workload_sizes.jsonl`: tamaños reales; `raw.jsonl`: respuestas y métricas; `errors.jsonl`: fallas cuando las haya.

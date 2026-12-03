@@ -10,9 +10,13 @@ small, B=600, n=27: ahorro de entrada 73.8%; caída de exactitud 3.7 puntos porc
 
 Preguntas con hechos omitidos o contradichos: fires-end-use (3 respuestas). Consultar respuestas y estados originales en raw.jsonl y correcciones en el log de auditoría.
 
-medium: condición principal pendiente (8/27); no hay conclusión de cumplimiento para este tamaño.
+medium, B=600, n=27: ahorro de entrada 94.6%; caída de exactitud 51.9 puntos porcentuales; caída de completitud 11.1 puntos; acuerdo de hechos 100.0%; determinismo 100.0%. Resultado: no cumple todos los umbrales.
 
-large: condición principal pendiente (0/27); no hay conclusión de cumplimiento para este tamaño.
+Preguntas con hechos omitidos o contradichos: camping-distance-food (3 respuestas), fires-end-use (3 respuestas). Consultar respuestas y estados originales en raw.jsonl y correcciones en el log de auditoría.
+
+large, B=600, n=27: ahorro de entrada 98.4%; caída de exactitud 66.7 puntos porcentuales; caída de completitud 61.1 puntos; acuerdo de hechos 100.0%; determinismo 100.0%. Resultado: no cumple todos los umbrales.
+
+Preguntas con hechos omitidos o contradichos: camping-distance-food (3 respuestas), fires-end-use (3 respuestas), food-exception (3 respuestas), pets-guide-exception (3 respuestas), pets-leash (3 respuestas), pets-official-exception (3 respuestas). Consultar respuestas y estados originales en raw.jsonl y correcciones en el log de auditoría.
 
 
 

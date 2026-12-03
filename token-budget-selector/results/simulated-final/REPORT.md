@@ -54,6 +54,7 @@ Los límites de la API afectan latencia y throughput. Se publica api_backoff_ms 
 Top-k y MMR conservan su comportamiento de M1 y pueden romper dependencias; consulte broken_dependency_answers.
 La consistencia también cuenta omisiones repetidas: evalúese junto a exactitud y completitud.
 Costos: estimación con tarifa estándar versionada; puede haber uso facturado en fallas sin metadatos. No se imputan tokens reales a una simulación.
+Cambios de credencial, cuando existen, se registran sin secretos en session_notes.jsonl. El proyecto y su nivel de facturación no son observables por el benchmark; los límites, la latencia y el caché pueden variar entre sesiones.
 Las barras muestran DE entre preguntas y repeticiones, no intervalos de confianza independientes.
 
 ![Calidad por presupuesto](quality_by_budget.png)

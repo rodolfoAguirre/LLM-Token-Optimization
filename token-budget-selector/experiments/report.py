@@ -123,6 +123,18 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+def export_figure(fig, stem):
+    for extension in ("png", "pdf", "svg"):
+        path = stem.with_suffix("." + extension)
+        fig.savefig(path, dpi=200)
+        if extension == "svg":
+            # Matplotlib path data contains optional trailing spaces. Removing
+            # them keeps generated files clean in Git without changing geometry.
+            lines = path.read_text(encoding="utf-8").splitlines()
+            path.write_text("\n".join(line.rstrip() for line in lines) + "\n",
+                            encoding="utf-8", newline="\n")
+
+
 def figures(out, groups, simulated, primary, completed, expected):
     import matplotlib
     matplotlib.use("Agg")
@@ -146,7 +158,7 @@ def figures(out, groups, simulated, primary, completed, expected):
         ax.set(title=workload, xlabel="Context budget (model tokens)", ylim=(-5, 105), xticks=[150, 300, 600])
         ax.grid(alpha=.2)
         if not any(g["workload"] == workload for g in groups):
-            ax.text(.5, .5, "No completed answers\n(daily API quota)", transform=ax.transAxes,
+            ax.text(.5, .5, "No completed answers", transform=ax.transAxes,
                     ha="center", va="center", color="#555555")
     axes[0].set_ylabel("Required facts recovered (%) ± sample SD")
     legend_axis = next((ax for ax in reversed(axes) if ax.get_legend_handles_labels()[0]), None)
@@ -154,8 +166,7 @@ def figures(out, groups, simulated, primary, completed, expected):
         legend_axis.legend(fontsize=8, loc="lower right")
     fig.suptitle(label)
     fig.tight_layout()
-    for ext in ("png", "pdf", "svg"):
-        fig.savefig(out / f"quality_by_budget.{ext}", dpi=200)
+    export_figure(fig, out / "quality_by_budget")
     plt.close(fig)
     fig, axes = plt.subplots(1, 3, figsize=(13, 4))
     for method, color in colors.items():
@@ -167,14 +178,15 @@ def figures(out, groups, simulated, primary, completed, expected):
             ax.errorbar([g["workload"] for g in data], [scale*g[field]["mean"] for g in data],
                         yerr=[scale*g[field]["sd"] for g in data], marker="o", capsize=3, color=color, label=method)
             ax.set(ylabel=title, xlabel=f"Document size (B={primary})")
-            ax.set_ylim(bottom=0)
             ax.grid(alpha=.2)
+    # Keep autoscaling active until every method and its error bars are drawn.
+    for ax in axes:
+        ax.set_ylim(bottom=0)
     if axes[-1].get_legend_handles_labels()[0]:
         axes[-1].legend(fontsize=8)
     fig.suptitle(label)
     fig.tight_layout()
-    for ext in ("png", "pdf", "svg"):
-        fig.savefig(out / f"resources_by_size.{ext}", dpi=200)
+    export_figure(fig, out / "resources_by_size")
     plt.close(fig)
 
 
@@ -198,8 +210,13 @@ def main():
     errors = load_jsonl(out / "errors.jsonl")
     sessions = load_jsonl(out / "sessions.jsonl")
     latest_session = sessions[-1]["session_id"] if sessions else ""
+    # An error stops being the current blocker after a later saved success.
+    error_cutoff = max(latest_session, max(r["timestamp_utc"] for r in rows))
+    blocking_error = next((e for e in reversed(errors) if
+                           e["timestamp_utc"] >= error_cutoff and
+                           (e.get("condition_failed") or e.get("retryable") is False)), None)
     daily_quota = next((e for e in reversed(errors) if e.get("retryable") is False and
-                        e["timestamp_utc"] >= latest_session and any("perday" in q.lower().replace("_", "")
+                        e["timestamp_utc"] >= error_cutoff and any("perday" in q.lower().replace("_", "")
                         for q in e.get("quota_ids", []))), None)
     events_by_run = defaultdict(list)
     for event in errors:
@@ -250,6 +267,9 @@ def main():
                "total_usage": {k: sum(r["usage"].get(k, 0) for r in rows) for k in ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount", "cachedContentTokenCount")},
                "api_error_events": len(errors), "manual_review": review_info, "groups": groups,
                "local_interruptions": load_jsonl(out / "interruptions.jsonl"),
+               "session_notes": load_jsonl(out / "session_notes.jsonl"),
+               "api_diagnostics": load_jsonl(out / "api_diagnostics.jsonl"),
+               "blocking_api_error": blocking_error if len(rows) < expected_n else None,
                "blocked_by_daily_quota": daily_quota if len(rows) < expected_n else None,
                "quality_interpretation": "Lexical rubric plus logged audit; unreviewed unsupported claims may escape detection. No population-wide quality guarantee.",
                "failure_cost": "Unknown when provider did not return usage; failures excluded from completed-answer latency and estimated cost."}
@@ -266,6 +286,11 @@ def main():
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
     if summary["blocked_by_daily_quota"]:
         lines[2:2] = [f"**Corrida incompleta por cuota diaria de generación HTTP 429. Faltan {expected_n-len(rows)} respuestas.** Identificador: {', '.join(daily_quota['quota_ids'])}. Reanudar con la misma orden después de restablecer o ampliar la cuota; no se repiten éxitos guardados.", ""]
+    elif summary["blocking_api_error"]:
+        status = blocking_error.get("http_status", "desconocido")
+        detail = ("Gemini devuelve PERMISSION_DENIED; el mensaje no identifica la causa concreta. Revisar acceso de la clave/proyecto antes de reanudar."
+                  if status == 403 else "Resolver el error registrado antes de reanudar.")
+        lines[2:2] = [f"**Corrida incompleta tras error de API HTTP {status}. Faltan {expected_n-len(rows)} respuestas.** {detail} Se conservan los éxitos guardados y no se repiten al reanudar.", ""]
     def pct(value):
         return "—" if value is None else f"{100*value:.1f}"
     for g in groups:
@@ -277,6 +302,7 @@ def main():
                   "Top-k y MMR conservan su comportamiento de M1 y pueden romper dependencias; consulte broken_dependency_answers.",
                   "La consistencia también cuenta omisiones repetidas: evalúese junto a exactitud y completitud.",
                   "Costos: estimación con tarifa estándar versionada; puede haber uso facturado en fallas sin metadatos. No se imputan tokens reales a una simulación.",
+                  "Cambios de credencial, cuando existen, se registran sin secretos en session_notes.jsonl. El proyecto y su nivel de facturación no son observables por el benchmark; los límites, la latencia y el caché pueden variar entre sesiones.",
                   "Las barras muestran DE entre preguntas y repeticiones, no intervalos de confianza independientes.",
                   "", "![Calidad por presupuesto](quality_by_budget.png)", "", "![Recursos por tamaño](resources_by_size.png)"])
     (out / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

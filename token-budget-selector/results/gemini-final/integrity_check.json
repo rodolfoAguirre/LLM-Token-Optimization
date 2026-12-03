@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-12-03T00:30:53.921925+00:00",
+  "completed": 1053,
+  "expected": 1053,
+  "unique_run_ids": true,
+  "complete_planned_condition_set": true,
+  "counts_by_workload": {
+    "small": 351,
+    "medium": 351,
+    "large": 351
+  },
+  "preserved_HEAD_rows": 462,
+  "preserved_prefix_965_sha256": "11765fe64d9ec93fad3206a3e3ee2ad55e541d23e65a9f381df0c4e7f34974da",
+  "raw_sha256": "ed2121f981f207e401d1e844482d380ce7cb8608758bbafae80c45770d249ac9",
+  "frozen_protocol_and_source_hashes_match": true,
+  "all_real_responses_have_usage_and_response_ids": true,
+  "context_budget_violations": 0,
+  "dependency_violations_coverage_and_knapsack": 0,
+  "selector_and_context_determinism": 1.0,
+  "fully_paired_groups": 39,
+  "group_observations": 27,
+  "all_thresholds_decided": true,
+  "model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "metadata_versions": [
+    "3.5-flash-lite-07-2026"
+  ],
+  "manual_review": {
+    "file": "data\\manual_reviews.jsonl",
+    "sha256": "f9b76a2cdaeb665acdd3363673efa1c9459e69458aea25af86974e689621d121",
+    "reviews_applied": 66,
+    "procedure": "Source-checked human/agent audit; raw automatic scores retained. Unreviewed answers use lexical rubric."
+  },
+  "delivery_credential_scan": "PASS",
+  "blocking_api_error": null
+}

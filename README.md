@@ -8,6 +8,7 @@ La implementación, instalación, reproducción y estado de M3–M4 están en [t
 - [Configuración fija de M3](token-budget-selector/config/benchmark.json)
 - [Fuentes reales, preguntas, rúbrica y auditoría](token-budget-selector/data/README.md)
 - [Resultados reales y estado de los umbrales](token-budget-selector/results/gemini-final/REPORT.md)
+- [Guía en español del proyecto, implementación y resultados con gráficas](output/pdf/Explicacion_proyecto_LLM_Token_Optimization.pdf)
 - [Validación simulada: no es evidencia de calidad de Gemini](token-budget-selector/results/simulated-final/REPORT.md)
 
 La condición principal usa 600 tokens de contexto; 150 y 300 prueban presión de recursos. Se comparan documento completo, Knapsack 0/1, cobertura, top-k y MMR, con nueve preguntas, tres tamaños y tres repeticiones: 1,053 respuestas planificadas, compartiendo el baseline completo entre presupuestos. El informe marca PENDING cuando faltan respuestas reales o sus baselines; nunca convierte una simulación en resultado experimental.

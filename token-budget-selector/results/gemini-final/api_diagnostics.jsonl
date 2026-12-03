@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-03T00:08:49.804562+00:00", "operation": "generateContent", "http_status": 403, "status": "PERMISSION_DENIED", "reasons": [], "redacted_message": "The caller does not have permission"}
