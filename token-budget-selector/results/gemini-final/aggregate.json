@@ -2,7 +2,7 @@
   "simulated": false,
   "completed": 1053,
   "expected": 1053,
-  "report_source_sha256": "aadf3adc99b6ca6a7aa69a96d23811216d482c6a22183449baa0025a7483a203",
+  "report_source_sha256": "57068822f7c82cdff89451d215a16e8aa109426239161285fa3d955cea734d2f",
   "complete_run": true,
   "model_versions": [
     "gemini-3.5-flash-lite"
@@ -20,7 +20,7 @@
   "api_error_events": 121,
   "manual_review": {
     "file": "data\\manual_reviews.jsonl",
-    "sha256": "f9b76a2cdaeb665acdd3363673efa1c9459e69458aea25af86974e689621d121",
+    "sha256": "e8dcc36299b4468c1a7aeedd7415d8c17497cb59b4cb51d7e5d0174badcabb9c",
     "reviews_applied": 66,
     "procedure": "Source-checked human/agent audit; raw automatic scores retained. Unreviewed answers use lexical rubric."
   },

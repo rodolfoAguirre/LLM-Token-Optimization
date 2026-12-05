@@ -4,6 +4,8 @@ El sistema responde preguntas sobre documentos largos con `gemini-3.5-flash-lite
 
 M1–M2 dejaron TF-IDF determinista, CELF, top-k, MMR, solución exhaustiva y benchmark sintético. M3 añade verificación real del contexto, umbrales y medición de calidad. M4 añade Knapsack 0/1, Gemini, documentos oficiales, repetición, recuperación e informes. Consulte [protocolo, garantías, complejidad y diferencias con el one-pager](doc/M3_M4.md) y [fuentes, preguntas, rúbrica y revisión](data/README.md).
 
+Enviar un documento completo a un LLM consume tokens y repite información. La pregunta de investigación es si seleccionar contexto con cobertura y dependencias reduce al menos 50% la entrada conservando exactitud y completitud dentro de cinco puntos porcentuales del baseline. El flujo es: XML oficial → fragmentos y dependencias → índice TF-IDF → bloques por union-find → selección bajo presupuesto → verificación con countTokens → prompt común → Gemini → evaluación y agregación. La evaluación completa no confirmó la hipótesis conjunta; se detallan los incumplimientos abajo.
+
 **Estado al 2 de diciembre de 2026:** implementación verificada con 29 pruebas y 1,053 condiciones simuladas. La evaluación de Gemini está **completa: 1,053/1,053 respuestas reales**, 351 por tamaño. La reanudación conservó las 462 respuestas anteriores y agregó 591; el último intento completó las 88 pendientes desde el punto 965. Se verificaron las 1,053 condiciones previstas, sin duplicados, con 39 grupos completos de 27 respuestas emparejadas. Los tres contextos completos tienen 2,411 / 11,643 / 39,983 tokens medidos por `countTokens`. Las interrupciones históricas por cuota HTTP 429 y permisos HTTP 403 permanecen registradas; el último intento pudo generar con la misma credencial local y Google no expuso la causa de la recuperación.
 
 En small con B=600, cobertura ahorra 73.75% y cumple exactitud, consistencia y determinismo, pero su caída de completitud de 5.56 puntos supera el umbral de 5. En medium ahorra 94.59%, con caídas de 51.85 puntos en exactitud y 11.11 en completitud. En large ahorra 98.41%, con caídas de 66.67 y 61.11 puntos, respectivamente. Los dos tamaños mayores fallan ambos objetivos de calidad; consistencia y determinismo cumplen en los tres. La evaluación experimental está completa y conserva estos incumplimientos; el ahorro de tokens no garantiza conservar la respuesta.
@@ -75,21 +77,23 @@ Las cuotas HTTP 429 se registran con identificadores filtrados y se respeta Retr
 
 ## Resultados y póster
 
-- [Guía en español para entender y explicar el proyecto, con gráficas](../output/pdf/Explicacion_proyecto_LLM_Token_Optimization.pdf).
+- [Guía en español para entender y explicar el proyecto, con gráficas](../Documento_explicacion_implementacion_equipo5.pdf).
+- [Póster A0 en PDF](../output/pdf/Poster_A0_Seleccion_Contexto.pdf) y [PPTX editable para importar a Canva](../output/presentations/Poster_A0_Seleccion_Contexto_Canva.pptx). El PDF es una exportación a 192 dpi del diseño editable; debe contrastarse con la plantilla oficial de Canvas antes de entregar.
 - [Resultados reales y cumplimiento por tamaño/presupuesto](results/gemini-final/REPORT.md).
 - [Discusión de resultados, incumplimientos y limitaciones](results/gemini-final/DISCUSSION.md).
 - [Pruebas, determinismo local y repetición del benchmark original](results/VALIDATION.md).
 - [Integridad de las 1,053 respuestas, condiciones previstas y protocolo congelado](results/gemini-final/integrity_check.json).
-- [Validación simulada completa, sin evidencia experimental de Gemini](results/simulated-final/REPORT.md).
-- [Prueba inicial de integración: 33 respuestas reales, excluidas de la comparación final](results/gemini-pilot/README.md). Se preservan para auditar también las solicitudes previas que consumieron cuota.
+- [Validación compacta de los selectores y del pipeline simulado](results/selection_validation.json). Conserva 324 condiciones locales y el resumen del fixture; no es evidencia de calidad de Gemini. Las salidas simuladas completas y los pilotos se retiraron del árbol de entrega; pueden reproducirse con los comandos anteriores. El respaldo local de la limpieza está excluido de Git.
 - `manifest.json`: protocolo/hashes; `sessions.jsonl`: hardware/software/modelo; `workload_sizes.jsonl`: tamaños reales; `raw.jsonl`: respuestas y métricas; `errors.jsonl`: fallas cuando las haya.
 - [Tamaños originales y renderizados](results/document_sizes.csv) y [tokens reales de los tres contextos](results/document_tokens_gemini.json). Se reproducen con `python experiments/source_sizes.py` y `python experiments/measure_tokens.py`; el segundo sólo cuenta tokens, sin generar respuestas.
 - `aggregate.json`: medias, DE muestral, medianas, p95 y umbrales; `poster_table.csv`: tabla completa; `poster_primary.csv`: condición principal B=600 y full para el póster; `question_types.csv`: calidad por tipo de pregunta.
-- `quality_by_budget` y `resources_by_size`: SVG/PDF vectorial y PNG listos para insertar en el póster A0. La plantilla de conferencia y los datos finales de autoría se requieren para maquetar el póster, que no se presenta como ya terminado.
+- `quality_by_budget` y `resources_by_size`: SVG vectorial y PNG para el informe y el póster A0. El póster incluye autoría, afiliación, cuatro gráficas y los resultados negativos de calidad; la coincidencia con la plantilla oficial no se ha verificado.
 
 Se separan exactitud, completitud, consistencia de hechos y determinismo de IDs/orden. Se miden entrada, salida y pensamiento, latencia del selector/recuperación/verificación/LLM/total, RSS local, costo estimado, speedup y throughput. Las barras son DE entre preguntas y repeticiones, no intervalos de confianza independientes. La memoria del servidor es desconocida; la RSS se muestrea cada 10 ms. La construcción inicial, fallas definitivas y cache de conteos se documentan aparte; no se atribuyen al selector los efectos de la red o la reanudación.
 
 La revisión registrada en `data/manual_reviews.jsonl` identifica explícitamente persona o agente y conserva el resultado automático crudo. La rúbrica léxica acepta variantes prefijadas y detecta contradicciones enumeradas; puede perder paráfrasis nuevas, negaciones complejas o afirmaciones sin respaldo. Una auditoría de agente no es revisión humana independiente. El conjunto tiene nueve preguntas en inglés de un reglamento y no demuestra generalización a otros dominios.
+
+La [revisión de requisitos](results/VALIDATION.md#revisión-de-la-rúbrica--4-de-diciembre-de-2026) distingue evidencia técnica, umbrales que fallan y aspectos pendientes de verificar fuera del repositorio. Tener el benchmark completo no equivale a cumplir todos los objetivos ni a tener entregados examen, defensa y archivos en Canvas.
 
 ## Pruebas y benchmark de M1–M2
 

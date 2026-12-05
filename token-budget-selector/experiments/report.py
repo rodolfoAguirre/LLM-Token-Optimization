@@ -124,7 +124,7 @@ def write_csv(path, rows):
 
 
 def export_figure(fig, stem):
-    for extension in ("png", "pdf", "svg"):
+    for extension in ("png", "svg"):
         path = stem.with_suffix("." + extension)
         fig.savefig(path, dpi=200)
         if extension == "svg":

@@ -3247,5 +3247,15 @@
       "estimated_budget_ok": true,
       "declared_dependencies_ok": null
     }
-  ]
+  ],
+  "pipeline_validation": {
+    "provider": "mock",
+    "completed": 1053,
+    "expected": 1053,
+    "unique_run_ids": 1053,
+    "simulated_llm_answers": true,
+    "source_raw_sha256": "10497ac68be3222c2fef4871a6781c04aa427e64e0d8f4371f5c7d5af84903d4",
+    "raw_outputs_retained_in_repository": false,
+    "scope": "Pipeline fixture validation only; not Gemini quality, token or cost evidence. Recreate with benchmark.py --provider mock."
+  }
 }

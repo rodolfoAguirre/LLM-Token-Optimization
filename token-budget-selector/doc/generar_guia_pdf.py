@@ -1,6 +1,6 @@
 """Build the Spanish explanatory guide using the recorded final experiment.
 
-Run with the Codex bundled Python (reportlab). Generate the PNG figures first
+Run with the bundled Python (reportlab). Generate the PNG figures first
 with generar_graficas_es.py in the existing benchmark environment.
 """
 from pathlib import Path
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MOD = ROOT / "token-budget-selector"
 OUT = ROOT / "output/pdf"
 OUT.mkdir(parents=True, exist_ok=True)
-PDF = OUT / "Explicacion_proyecto_LLM_Token_Optimization.pdf"
+PDF = ROOT / "Documento_explicacion_implementacion_equipo5.pdf"
 RESULTS = MOD / "results/gemini-final"
 A = json.loads((RESULTS / "aggregate.json").read_text(encoding="utf-8"))
 CONFIG = json.loads((MOD / "config/benchmark.json").read_text(encoding="utf-8"))
